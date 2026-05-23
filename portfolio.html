@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Oruganti Sai Deekshith — CSE Student</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', sans-serif;
+    background: #ffffff;
+    color: #1a1a1a;
+    font-weight: 400;
+    line-height: 1.6;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: #fff;
+    border-bottom: 1px solid #e8e8e8;
+    padding: 0 2.5rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 60px;
+  }
+  .nav-logo { font-size: 0.95rem; font-weight: 600; color: #1a1a1a; text-decoration: none; }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { font-size: 0.83rem; color: #666; text-decoration: none; transition: color 0.2s; }
+  .nav-links a:hover { color: #1a1a1a; }
+  .nav-btn {
+    font-size: 0.8rem; padding: 0.45rem 1.1rem;
+    background: #1a1a1a; color: #fff;
+    border-radius: 6px; text-decoration: none;
+    transition: background 0.2s;
+  }
+  .nav-btn:hover { background: #333; }
+
+  /* HERO */
+  #hero {
+    padding: 5rem 2.5rem 4rem;
+    max-width: 900px; margin: 0 auto;
+  }
+  .hero-badge {
+    display: inline-block;
+    font-size: 0.72rem; font-weight: 500;
+    padding: 0.3rem 0.8rem;
+    background: #f0fdf4; color: #15803d;
+    border: 1px solid #bbf7d0;
+    border-radius: 2rem; margin-bottom: 1.5rem;
+    letter-spacing: 0.03em;
+  }
+  .hero h1 {
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 600; line-height: 1.15;
+    letter-spacing: -0.03em; margin-bottom: 1rem;
+    color: #111;
+  }
+  .hero h1 span { color: #888; font-weight: 300; }
+  .hero-bio {
+    font-size: 1rem; color: #555;
+    max-width: 560px; line-height: 1.75;
+    margin-bottom: 2rem;
+  }
+  .hero-ctas { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+  .btn-dark {
+    padding: 0.65rem 1.5rem; background: #1a1a1a; color: #fff;
+    border-radius: 7px; font-size: 0.85rem; font-weight: 500;
+    text-decoration: none; border: none; cursor: pointer;
+    transition: background 0.2s;
+  }
+  .btn-dark:hover { background: #333; }
+  .btn-outline {
+    padding: 0.65rem 1.5rem; background: transparent; color: #1a1a1a;
+    border: 1px solid #d0d0d0; border-radius: 7px;
+    font-size: 0.85rem; cursor: pointer; text-decoration: none;
+    transition: border-color 0.2s;
+  }
+  .btn-outline:hover { border-color: #999; }
+
+  /* SECTIONS */
+  .container { max-width: 900px; margin: 0 auto; padding: 4rem 2.5rem; }
+  .section-label {
+    font-size: 0.7rem; font-weight: 600;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: #999; margin-bottom: 1.25rem;
+  }
+  .section-title {
+    font-size: 1.5rem; font-weight: 600;
+    letter-spacing: -0.02em; margin-bottom: 2rem; color: #111;
+  }
+  hr { border: none; border-top: 1px solid #e8e8e8; }
+
+  /* ABOUT */
+  .about-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 3rem; align-items: start; }
+  .about-text p { font-size: 0.93rem; color: #555; line-height: 1.8; margin-bottom: 1rem; }
+  .about-text p:last-child { margin-bottom: 0; }
+  .info-table { width: 100%; border-collapse: collapse; }
+  .info-table tr { border-bottom: 1px solid #f0f0f0; }
+  .info-table tr:last-child { border-bottom: none; }
+  .info-table td { padding: 0.65rem 0; font-size: 0.83rem; }
+  .info-table .lbl { color: #999; width: 38%; }
+  .info-table .val { color: #1a1a1a; font-weight: 500; }
+  .green { color: #15803d; }
+
+  /* SKILLS */
+  .skills-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 0.75rem; }
+  .skill-chip { background: #f8f8f8; border: 1px solid #ebebeb; border-radius: 8px; padding: 0.9rem 1rem; }
+  .chip-cat { font-size: 0.68rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: #999; margin-bottom: 0.4rem; }
+  .chip-items { font-size: 0.83rem; color: #333; line-height: 1.6; }
+
+  /* PROJECTS */
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem; }
+  .project-card {
+    background: #fff; border: 1px solid #e8e8e8; border-radius: 10px;
+    padding: 1.5rem; transition: box-shadow 0.2s, border-color 0.2s;
+  }
+  .project-card:hover { box-shadow: 0 4px 14px rgba(0,0,0,0.07); border-color: #ccc; }
+  .project-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.85rem; }
+  .ptag {
+    font-size: 0.65rem; font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase;
+    padding: 0.25rem 0.6rem; border-radius: 4px; background: #f3f4f6; color: #555;
+  }
+  .project-name { font-size: 1rem; font-weight: 600; color: #111; margin-bottom: 0.5rem; }
+  .project-desc { font-size: 0.83rem; color: #666; line-height: 1.65; }
+
+  /* INTERESTS */
+  .interests-wrap { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+  .int-pill {
+    font-size: 0.85rem; padding: 0.5rem 1.1rem;
+    border: 1px solid #e0e0e0; border-radius: 2rem;
+    color: #444; transition: all 0.2s; cursor: default;
+  }
+  .int-pill:hover { background: #f5f5f5; border-color: #bbb; }
+
+  /* CHAT */
+  #chat { background: #fafafa; }
+  .chat-inner {
+    max-width: 900px; margin: 0 auto; padding: 4rem 2.5rem;
+    display: grid; grid-template-columns: 1fr 1.4fr; gap: 3.5rem; align-items: start;
+  }
+  .chat-left h2 { font-size: 1.4rem; font-weight: 600; letter-spacing: -0.02em; margin-bottom: 0.75rem; color: #111; }
+  .chat-left p { font-size: 0.875rem; color: #666; line-height: 1.7; margin-bottom: 1.5rem; }
+  .suggestions { display: flex; flex-direction: column; gap: 0.45rem; }
+  .sug-btn {
+    text-align: left; background: #fff; border: 1px solid #e0e0e0;
+    border-radius: 7px; padding: 0.6rem 0.9rem;
+    font-size: 0.8rem; color: #555; cursor: pointer;
+    transition: all 0.2s; font-family: 'Inter', sans-serif;
+  }
+  .sug-btn:hover { background: #f5f5f5; border-color: #bbb; color: #111; }
+  .chat-box { background: #fff; border: 1px solid #e0e0e0; border-radius: 12px; overflow: hidden; }
+  .chat-bar {
+    padding: 0.85rem 1.1rem; border-bottom: 1px solid #ebebeb;
+    display: flex; align-items: center; gap: 0.6rem; background: #fafafa;
+  }
+  .online { width: 7px; height: 7px; border-radius: 50%; background: #22c55e; flex-shrink: 0; }
+  .chat-bar-name { font-size: 0.83rem; font-weight: 500; }
+  .chat-bar-sub { font-size: 0.7rem; color: #999; margin-left: auto; }
+  .msgs { height: 300px; overflow-y: auto; padding: 1rem; display: flex; flex-direction: column; gap: 0.65rem; scrollbar-width: thin; }
+  .bub { max-width: 80%; padding: 0.65rem 0.9rem; border-radius: 10px; font-size: 0.83rem; line-height: 1.55; }
+  .bub.bot { background: #f3f4f6; color: #333; align-self: flex-start; border-bottom-left-radius: 3px; }
+  .bub.user { background: #1a1a1a; color: #fff; align-self: flex-end; border-bottom-right-radius: 3px; }
+  .bub.typing { opacity: 0.5; font-style: italic; }
+  .inp-row { display: flex; gap: 0.5rem; padding: 0.75rem; border-top: 1px solid #ebebeb; background: #fafafa; }
+  .inp-row input {
+    flex: 1; border: 1px solid #e0e0e0; border-radius: 7px;
+    padding: 0.55rem 0.85rem; font-size: 0.83rem;
+    font-family: 'Inter', sans-serif; background: #fff; color: #1a1a1a; outline: none;
+    transition: border-color 0.2s;
+  }
+  .inp-row input:focus { border-color: #bbb; }
+  .inp-row input::placeholder { color: #bbb; }
+  .send-btn {
+    padding: 0.55rem 1rem; background: #1a1a1a; color: #fff;
+    border: none; border-radius: 7px; font-size: 0.8rem; font-weight: 500;
+    cursor: pointer; font-family: 'Inter', sans-serif; transition: background 0.2s;
+  }
+  .send-btn:hover { background: #333; }
+  .send-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  /* FOOTER */
+  footer {
+    max-width: 900px; margin: 0 auto;
+    padding: 2rem 2.5rem;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem;
+  }
+  .footer-name { font-size: 0.85rem; font-weight: 500; color: #333; }
+  .footer-sub { font-size: 0.78rem; color: #999; }
+  .footer-tag {
+    font-size: 0.7rem; padding: 0.3rem 0.8rem;
+    background: #f0fdf4; color: #15803d;
+    border: 1px solid #bbf7d0; border-radius: 2rem;
+  }
+
+  /* CONTACT */
+  #contact { background: #fff; }
+  .contact-inner {
+    max-width: 960px; margin: 0 auto; padding: 5rem 2.5rem;
+    display: grid; grid-template-columns: 1fr 1.5fr; gap: 4rem; align-items: start;
+  }
+  .contact-left .section-label { color: #999; }
+  .contact-left h2 {
+    font-size: 2rem; font-weight: 700; letter-spacing: -0.03em;
+    margin-bottom: 0.75rem; color: #111; line-height: 1.2;
+  }
+  .contact-left p { font-size: 0.9rem; color: #666; line-height: 1.75; margin-bottom: 2rem; }
+
+  /* Contact info cards */
+  .contact-info-cards { display: flex; flex-direction: column; gap: 0.65rem; margin-bottom: 2rem; }
+  .contact-info-card {
+    display: flex; align-items: center; gap: 1rem;
+    background: #f8f8f8;
+    border: 1px solid #ebebeb;
+    border-radius: 12px; padding: 0.9rem 1.1rem;
+    text-decoration: none;
+    transition: background 0.2s, border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+  }
+  .contact-info-card:hover {
+    background: #fff;
+    border-color: #d0d0d0;
+    transform: translateX(4px);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+  }
+  .cic-icon {
+    width: 40px; height: 40px; border-radius: 10px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    background: #1a1a1a;
+  }
+  .cic-icon svg { width: 18px; height: 18px; fill: #fff; }
+  .cic-label { font-size: 0.68rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: #999; margin-bottom: 0.1rem; }
+  .cic-value { font-size: 0.88rem; font-weight: 500; color: #222; }
+
+  /* Form card */
+  .contact-form {
+    background: #fff;
+    border: 1px solid #e8e8e8;
+    border-radius: 16px; padding: 2.25rem;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.06);
+  }
+  .form-title { font-size: 1rem; font-weight: 600; color: #111; margin-bottom: 1.5rem; }
+  .form-row-group { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+  .form-group { display: flex; flex-direction: column; gap: 0.4rem; margin-bottom: 1rem; }
+  .form-group label {
+    font-size: 0.74rem; font-weight: 600;
+    text-transform: uppercase; letter-spacing: 0.08em; color: #888;
+  }
+  .form-group input,
+  .form-group textarea {
+    border: 1px solid #e4e4e4; border-radius: 8px;
+    padding: 0.75rem 1rem; font-size: 0.87rem;
+    font-family: 'Inter', sans-serif;
+    background: #fafafa;
+    color: #1a1a1a; outline: none;
+    transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+  }
+  .form-group input:focus,
+  .form-group textarea:focus {
+    border-color: #aaa;
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(0,0,0,0.05);
+  }
+  .form-group input::placeholder,
+  .form-group textarea::placeholder { color: #bbb; }
+  .form-group textarea { resize: vertical; min-height: 120px; }
+  .send-msg-btn {
+    width: 100%; padding: 0.85rem;
+    background: #1a1a1a;
+    color: #fff; border: none; border-radius: 8px;
+    font-size: 0.9rem; font-weight: 600;
+    cursor: pointer; font-family: 'Inter', sans-serif;
+    transition: background 0.2s, transform 0.15s;
+    margin-top: 0.5rem;
+  }
+  .send-msg-btn:hover { background: #333; transform: translateY(-1px); }
+  .send-msg-btn:active { transform: scale(0.99); }
+  .send-msg-btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+  .form-status {
+    font-size: 0.82rem; text-align: center; margin-top: 0.85rem;
+    min-height: 1.2rem; font-weight: 500;
+  }
+  .form-status.ok { color: #15803d; }
+  .form-status.err { color: #dc2626; }
+
+  @media (max-width: 680px) {
+    .contact-inner { grid-template-columns: 1fr; gap: 2.5rem; padding: 3rem 1.25rem; }
+    .form-row-group { grid-template-columns: 1fr; }
+    .contact-left h2 { font-size: 1.6rem; }
+  }
+
+  @media (max-width: 680px) {
+    nav { padding: 0 1.25rem; }
+    .nav-links { display: none; }
+    #hero, .container { padding-left: 1.25rem; padding-right: 1.25rem; }
+    .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .chat-inner { grid-template-columns: 1fr; gap: 2rem; padding: 2.5rem 1.25rem; }
+    footer { padding: 1.5rem 1.25rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="#">Sai Deekshith</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#chat">Chat</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a class="nav-btn" href="#contact">Get in touch →</a>
+</nav>
+
+<!-- HERO -->
+<div id="hero">
+  <div class="hero-badge">Open to opportunities</div>
+  <h1>Oruganti Sai Deekshith<br><span>CSE Student & Builder</span></h1>
+  <p class="hero-bio">Passionate Computer Science student building technology that matters — from AI mental health platforms to digital marketplaces empowering farmers and rural artisans. Exploring AI, Web Development, and Cloud Computing.</p>
+  <div class="hero-ctas">
+    <a class="btn-dark" href="#chat">Chat with my AI →</a>
+    <a class="btn-outline" href="#projects">View projects</a>
+  </div>
+</div>
+
+<hr />
+
+<!-- ABOUT -->
+<div class="container" id="about">
+  <div class="section-label">About</div>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>I'm a Computer Science Engineering student passionate about building technology that actually matters. My projects span AI-powered mental health platforms, digital marketplaces for farmers, and platforms that bring rural artisans online.</p>
+      <p>I'm drawn to real-world problem solving — bridging the gap between communities and technology, whether that's making education accessible or giving village craftspeople a digital presence.</p>
+      <p>Always learning, always building. Looking to collaborate on impactful projects.</p>
+    </div>
+    <div>
+      <table class="info-table">
+        <tr><td class="lbl">Degree</td><td class="val">B.Tech CSE</td></tr>
+        <tr><td class="lbl">Focus</td><td class="val">AI, Web Dev, Cloud</td></tr>
+        <tr><td class="lbl">Languages</td><td class="val">C, Java, Python, JS</td></tr>
+        <tr><td class="lbl">Projects</td><td class="val">6 built</td></tr>
+        <tr><td class="lbl">Status</td><td class="val green">Open to opportunities</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<hr />
+
+<!-- SKILLS -->
+<div class="container" id="skills">
+  <div class="section-label">Skills</div>
+  <div class="section-title">What I work with</div>
+  <div class="skills-row">
+    <div class="skill-chip"><div class="chip-cat">Languages</div><div class="chip-items">C · Java · Python</div></div>
+    <div class="skill-chip"><div class="chip-cat">Web</div><div class="chip-items">HTML · CSS · JavaScript</div></div>
+    <div class="skill-chip"><div class="chip-cat">CS Core</div><div class="chip-items">Data Structures & Algorithms</div></div>
+    <div class="skill-chip"><div class="chip-cat">Emerging Tech</div><div class="chip-items">AI/ML · Cloud Computing</div></div>
+    <div class="skill-chip"><div class="chip-cat">Tools</div><div class="chip-items">Git · VS Code</div></div>
+  </div>
+</div>
+
+<hr />
+
+<!-- PROJECTS -->
+<div class="container" id="projects">
+  <div class="section-label">Projects</div>
+  <div class="section-title">Things I've built</div>
+  <div class="projects-grid">
+
+    <div class="project-card">
+      <div class="project-tags"><span class="ptag">AgriTech</span><span class="ptag">Platform</span></div>
+      <div class="project-name">Farm2Table</div>
+      <div class="project-desc">Connects farmers directly with consumers, eliminating middlemen and ensuring fair pricing. Improves transparency in agricultural trade while supporting local farmers and delivering fresh produce.</div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-tags"><span class="ptag">E-commerce</span><span class="ptag">Social Impact</span></div>
+      <div class="project-name">VillageCraft</div>
+      <div class="project-desc">Digital marketplace for rural artisans promoting handmade and traditional products. Preserves cultural heritage while empowering village communities economically.</div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-tags"><span class="ptag">EdTech</span><span class="ptag">Mentorship</span></div>
+      <div class="project-name">Vidya Mitra</div>
+      <div class="project-desc">Educational support platform with learning resources, guidance, and mentorship for students. Bridges the education gap by making quality learning accessible to underserved communities.</div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-tags"><span class="ptag">AI</span><span class="ptag">Mental Health</span></div>
+      <div class="project-name">ManoSetu</div>
+      <div class="project-desc">AI-powered mental health platform with mood tracking, journaling, and personalized emotional support tailored for different age groups.</div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-tags"><span class="ptag">Graph Theory</span><span class="ptag">Optimization</span></div>
+      <div class="project-name">Railway MST System</div>
+      <div class="project-desc">Applied Kruskal's Algorithm to design an optimized railway network, minimizing cost and improving overall connectivity efficiency.</div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-tags"><span class="ptag">DSA</span><span class="ptag">Problem Solving</span></div>
+      <div class="project-name">DSA Practice</div>
+      <div class="project-desc">Collection of algorithmic problem solutions including Zigzag Conversion and more — built to sharpen coding logic and problem-solving efficiency.</div>
+    </div>
+
+  </div>
+</div>
+
+<hr />
+
+<!-- INTERESTS -->
+<div class="container" id="interests">
+  <div class="section-label">Interests</div>
+  <div class="section-title">What drives me</div>
+  <div class="interests-wrap">
+    <div class="int-pill">Artificial Intelligence</div>
+    <div class="int-pill">Machine Learning</div>
+    <div class="int-pill">Full Stack Development</div>
+    <div class="int-pill">Competitive Coding</div>
+    <div class="int-pill">Real-world Impact</div>
+    <div class="int-pill">Cloud Computing</div>
+  </div>
+</div>
+
+<hr />
+
+<!-- CHAT -->
+<div id="chat">
+  <div class="chat-inner">
+    <div class="chat-left">
+      <div class="section-label">AI Chat</div>
+      <h2>Ask me anything</h2>
+      <p>This AI knows everything about me — all 6 projects, skills, and goals. Go ahead and ask!</p>
+      <div class="suggestions">
+        <button class="sug-btn" onclick="quickAsk('Tell me about Farm2Table')">→ Tell me about Farm2Table</button>
+        <button class="sug-btn" onclick="quickAsk('What is ManoSetu?')">→ What is ManoSetu?</button>
+        <button class="sug-btn" onclick="quickAsk('Tell me about VillageCraft and Vidya Mitra')">→ VillageCraft & Vidya Mitra</button>
+        <button class="sug-btn" onclick="quickAsk('What are your strongest skills?')">→ What are your strongest skills?</button>
+        <button class="sug-btn" onclick="quickAsk('What kind of roles are you looking for?')">→ What roles are you looking for?</button>
+      </div>
+    </div>
+    <div class="chat-box">
+      <div class="chat-bar">
+        <div class="online"></div>
+        <span class="chat-bar-name">Sai Deekshith — AI</span>
+        <span class="chat-bar-sub">Powered by Claude</span>
+      </div>
+      <div class="msgs" id="msgs">
+        <div class="bub bot">Hey! I'm an AI version of Sai Deekshith. Ask me about my projects, skills, or anything you're curious about!</div>
+      </div>
+      <div class="inp-row">
+        <input type="text" id="inp" placeholder="Ask me something..." onkeydown="if(event.key==='Enter')send()" />
+        <button class="send-btn" id="sbtn" onclick="send()">Send</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr />
+
+<!-- CONTACT -->
+<div id="contact">
+  <div class="contact-inner">
+    <div class="contact-left">
+      <div class="section-label">Contact</div>
+      <h2>Let's build<br>something great</h2>
+      <p>Have a project idea, opportunity, or just want to say hi? I'd love to hear from you. Send me a message and I'll get back to you soon.</p>
+
+      <div class="contact-info-cards">
+        <a class="contact-info-card" href="mailto:deekshith121610@gmail.com">
+          <div class="cic-icon">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+          </div>
+          <div>
+            <div class="cic-label">Email</div>
+            <div class="cic-value">deekshith121610@gmail.com</div>
+          </div>
+        </a>
+        <a class="contact-info-card" href="https://github.com/saideekshith0809" target="_blank">
+          <div class="cic-icon">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.418 2.865 8.167 6.839 9.49.5.092.682-.217.682-.482 0-.237-.009-.868-.013-1.703-2.782.604-3.369-1.34-3.369-1.34-.454-1.155-1.11-1.463-1.11-1.463-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.831.092-.646.35-1.086.636-1.336-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0112 6.836c.85.004 1.705.115 2.504.337 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.202 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.138 20.163 22 16.418 22 12c0-5.523-4.477-10-10-10z"/></svg>
+          </div>
+          <div>
+            <div class="cic-label">GitHub</div>
+            <div class="cic-value">github.com/saideekshith0809</div>
+          </div>
+        </a>
+        <a class="contact-info-card" href="https://www.linkedin.com/in/o-sai-deekshith-9096ba357/" target="_blank">
+          <div class="cic-icon">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          </div>
+          <div>
+            <div class="cic-label">LinkedIn</div>
+            <div class="cic-value">o-sai-deekshith</div>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <div class="contact-form">
+      <div class="form-title">Send a message ✉️</div>
+      <div class="form-row-group">
+        <div class="form-group">
+          <label for="cf-name">Name</label>
+          <input type="text" id="cf-name" placeholder="Your Name" />
+        </div>
+        <div class="form-group">
+          <label for="cf-email">Email</label>
+          <input type="email" id="cf-email" placeholder="Your Email" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="cf-subject">Subject</label>
+        <input type="text" id="cf-subject" placeholder="What is this about?" />
+      </div>
+      <div class="form-group">
+        <label for="cf-message">Message</label>
+        <textarea id="cf-message" placeholder="Your message here..."></textarea>
+      </div>
+      <button class="send-msg-btn" id="send-msg-btn" onclick="sendEmail()">Send Message →</button>
+      <div class="form-status" id="form-status"></div>
+    </div>
+  </div>
+</div>
+
+<hr />
+
+<footer>
+  <div class="footer-name">Oruganti Sai Deekshith</div>
+  <div class="footer-sub">CSE Student · Built for AI Web Forge 2026</div>
+  <div class="footer-tag">AI Web Forge · 2–3 Apr 2026</div>
+</footer>
+
+<script>
+const SYSTEM = `You are an AI version of Oruganti Sai Deekshith, a Computer Science Engineering (CSE) student. Answer as him in first person. Be friendly, concise (2-4 sentences), and genuine.
+
+About:
+- Name: Oruganti Sai Deekshith
+- Degree: B.Tech Computer Science Engineering
+- Passionate about building impactful, practical technology
+- Interests: AI, Web Development, Cloud Computing, problem solving, social impact
+
+Skills: C, Java, Python (basic), HTML, CSS, JavaScript, Data Structures & Algorithms, AI/ML basics, Cloud Computing fundamentals, Git, VS Code
+
+Projects:
+1. Farm2Table – platform connecting farmers directly with consumers, eliminating middlemen, ensuring fair pricing and transparency in agricultural trade, supporting local farmers
+2. VillageCraft – digital marketplace for rural artisans, promotes handmade and traditional products, preserves cultural heritage, empowers village communities economically
+3. Vidya Mitra – educational support platform with learning resources, guidance, and mentorship; bridges the education gap for underserved communities
+4. ManoSetu – AI-powered mental health platform with mood tracking, journaling, and personalized emotional support for different age groups
+5. Railway MST System – applied Kruskal's Algorithm to design an optimized railway network, minimizing cost and improving connectivity
+6. DSA Practice – algorithmic problem solutions (Zigzag Conversion, etc.) to sharpen coding logic and efficiency
+
+Keep answers warm, personal, and direct. Don't make up details not listed above.`;
+
+const history = [];
+
+function addBubble(text, who) {
+  history.push({ role: who === 'user' ? 'user' : 'assistant', content: text });
+  const b = document.createElement('div');
+  b.className = 'bub ' + who;
+  b.textContent = text;
+  const c = document.getElementById('msgs');
+  c.appendChild(b);
+  c.scrollTop = c.scrollHeight;
+  return b;
+}
+
+function quickAsk(q) {
+  document.getElementById('inp').value = q;
+  send();
+}
+
+async function send() {
+  const inp = document.getElementById('inp');
+  const btn = document.getElementById('sbtn');
+  const text = inp.value.trim();
+  if (!text) return;
+  inp.value = '';
+  btn.disabled = true;
+  addBubble(text, 'user');
+
+  const tp = document.createElement('div');
+  tp.className = 'bub bot typing';
+  tp.textContent = 'Typing...';
+  document.getElementById('msgs').appendChild(tp);
+  document.getElementById('msgs').scrollTop = 9999;
+
+  setTimeout(() => {
+    tp.remove();
+    const lowerQ = text.toLowerCase();
+    let reply = "I am a static AI version of Sai Deekshith. Since this is a static site without a backend, I can't connect to a real AI model securely. But I can tell you about my projects! Try asking about Farm2Table, ManoSetu, or my skills.";
+    
+    if (lowerQ.includes("farm2table")) {
+      reply = "Farm2Table is an AgriTech platform I built. It connects farmers directly with consumers, eliminating middlemen to ensure fair pricing and transparency. It really helps support local farmers!";
+    } else if (lowerQ.includes("manosetu")) {
+      reply = "ManoSetu is my AI-powered mental health platform. It features mood tracking, journaling, and provides personalized emotional support tailored for different age groups.";
+    } else if (lowerQ.includes("villagecraft") || lowerQ.includes("vidya")) {
+      reply = "VillageCraft is a digital marketplace for rural artisans to preserve cultural heritage. Vidya Mitra is an EdTech platform offering learning resources and mentorship to underserved communities. Both focus on social impact!";
+    } else if (lowerQ.includes("skill")) {
+      reply = "My strongest skills include C, Java, Python, HTML/CSS/JS, and Data Structures & Algorithms. I also have fundamentals in AI/ML and Cloud Computing.";
+    } else if (lowerQ.includes("role") || lowerQ.includes("looking")) {
+      reply = "I'm currently open to opportunities in Software Engineering, Full Stack Development, and AI. I love building practical, impactful technology!";
+    }
+
+    addBubble(reply, 'bot');
+    btn.disabled = false;
+    inp.focus();
+  }, 800);
+}
+</script>
+
+<!-- EmailJS -->
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script>
+  // ─── EMAILJS CONFIG ───────────────────────────────────────────────────────
+  // 1. Go to https://www.emailjs.com/ and sign up (free)
+  // 2. Create a Gmail/Outlook email service  → copy the Service ID below
+  // 3. Create an email template with vars: {{from_name}}, {{from_email}}, {{subject}}, {{message}}
+  //    → copy the Template ID below
+  // 4. Go to Account → API Keys → copy your Public Key below
+  const EMAILJS_PUBLIC_KEY  = 'YOUR_PUBLIC_KEY';   // ← replace this
+  const EMAILJS_SERVICE_ID  = 'YOUR_SERVICE_ID';   // ← replace this
+  const EMAILJS_TEMPLATE_ID = 'YOUR_TEMPLATE_ID';  // ← replace this
+  // ─────────────────────────────────────────────────────────────────────────
+
+  emailjs.init(EMAILJS_PUBLIC_KEY);
+
+  async function sendEmail() {
+    const name    = document.getElementById('cf-name').value.trim();
+    const email   = document.getElementById('cf-email').value.trim();
+    const subject = document.getElementById('cf-subject').value.trim();
+    const message = document.getElementById('cf-message').value.trim();
+    const btn     = document.getElementById('send-msg-btn');
+    const status  = document.getElementById('form-status');
+
+    if (!name || !email || !subject || !message) {
+      status.textContent = 'Please fill in all fields.';
+      status.className = 'form-status err';
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      status.textContent = 'Please enter a valid email.';
+      status.className = 'form-status err';
+      return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = 'Sending...';
+    status.textContent = '';
+    status.className = 'form-status';
+
+    // Check if EmailJS credentials have been configured
+    if (EMAILJS_PUBLIC_KEY === 'YOUR_PUBLIC_KEY') {
+      // Graceful fallback: open email client if not configured yet
+      const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`);
+      window.location.href = `mailto:deekshith121610@gmail.com?subject=${encodeURIComponent(subject)}&body=${body}`;
+      setTimeout(() => {
+        status.textContent = '⚠ EmailJS not configured yet — your email client opened as a fallback.';
+        status.className = 'form-status err';
+        btn.disabled = false;
+        btn.textContent = 'Send Message';
+      }, 800);
+      return;
+    }
+
+    try {
+      await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
+        from_name:  name,
+        from_email: email,
+        subject:    subject,
+        message:    message,
+        reply_to:   email,
+      });
+
+      status.textContent = '✓ Message sent! I\'ll get back to you soon.';
+      status.className = 'form-status ok';
+      document.getElementById('cf-name').value    = '';
+      document.getElementById('cf-email').value   = '';
+      document.getElementById('cf-subject').value = '';
+      document.getElementById('cf-message').value = '';
+    } catch (err) {
+      console.error('EmailJS error:', err);
+      status.textContent = '✗ Failed to send. Please email me directly at deekshith121610@gmail.com';
+      status.className = 'form-status err';
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Send Message';
+    }
+  }
+</script>
+
+</body>
+</html>
